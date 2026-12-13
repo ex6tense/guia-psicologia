@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de psicología</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15130f);--ink:light-dark(#17140f,#f5f1e8);--soft:light-dark(#5a544a,#bab3a5);--line:light-dark(#d8d3c8,#3d3930);--panel:light-dark(#f3f1ec,#211e19);--ok:light-dark(#0b6b3a,#7fdca6);--no:light-dark(#b3142b,#ff97a1);
+--c0:#f2a7c3;--c1:#7fd0c4;--c2:#ffc61a;--c3:#b9a5ef;--c4:#ff9a3d;--c5:#a8d255;--c6:#45b0f0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(32px,5vw,46px)}h3{font-size:clamp(24px,3.4vw,32px)}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+nav{position:sticky;top:0;z-index:2;background:#17140f;color:#fff;display:flex;justify-content:center}
+nav a{flex:1;max-width:220px;padding:13px 8px;text-align:center;text-decoration:none;font-weight:700}
+nav a[aria-current]{background:#fff;color:#17140f}
+.hero{background:var(--c2);color:#17140f}
+.hero>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero p{margin-top:16px;max-width:46ch;font-size:19px}
+.hero svg{width:100%;max-height:480px;display:block}
+.hero svg a text{font-family:Anton,Impact,sans-serif;font-size:21px;fill:#17140f;text-anchor:middle}
+.hero svg a:hover rect,.hero svg a:focus-visible rect{fill:#fff}
+.cap{color:#17140f}.cap p{margin-top:8px;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{background:#17140f;color:#fff;padding:9px 14px;text-decoration:none;font-weight:600}
+article{padding-block:34px;border-bottom:2px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 44px}
+article header{grid-column:1/-1}
+.meta{color:var(--soft);margin-top:6px}
+.idea{font-size:20px;line-height:1.45;font-weight:600}
+article h4,dt{font-size:17px;font-weight:700;margin:0}
+article section{margin-top:18px}
+dl{margin:0;display:grid;gap:12px;align-content:start}dd{margin:0}
+.clave{margin-top:20px;padding:14px 16px;color:#17140f;font-weight:600}
+.ojo{margin-top:12px;padding:14px 16px;border:2px solid var(--no)}
+.rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px 48px;margin-top:28px}
+.rep h3{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:3px solid var(--ink)}td:first-child{font-weight:700}
+button,select{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;cursor:pointer}
+button:hover{background:var(--panel)}
+.pri,.pri:hover{background:var(--ink);color:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:22px}
+label{font-weight:700;display:grid;gap:6px;max-width:100%}select{max-width:100%}
+#juego{max-width:780px}
+.bar{height:10px;background:var(--panel);margin:12px 0 26px}.bar i{display:block;height:100%;background:var(--ink)}
+.ops{display:grid;gap:10px;margin-top:22px}
+.ops button{text-align:left;font-weight:600;font-size:18px;padding:13px 16px}
+.ops button:disabled{cursor:default;color:var(--ink);opacity:1;background:var(--bg);border-color:var(--line)}
+.ops .si:disabled{border:3px solid var(--ok);color:var(--ok)}.ops .mal:disabled{border:3px solid var(--no);color:var(--no)}
+.exp{margin-top:18px;padding:16px;background:var(--panel)}
+.nota{font:clamp(64px,14vw,120px)/1.1 Anton,Impact,sans-serif}
+.res{display:grid;gap:10px;margin:24px 0}.res div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:12px;align-items:center}
+.res span{height:20px;background:var(--panel)}.res i{display:block;height:100%}
+.fallo{border-top:1px solid var(--line);padding:14px 0}
+.pie{color:var(--soft);font-size:15px}
+@media(max-width:760px){.hero>div,article{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:380px}.res div{grid-template-columns:minmax(0,1fr) 4em}.res span{grid-column:1/-1;grid-row:2}}
+@media print{nav,.hero svg,#quiz{display:none!important}#guia,#repaso{display:block!important}article{break-inside:avoid;display:block}body{font-size:12px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav aria-label="Secciones"><a href="#guia">Guía</a><a href="#repaso">Repaso</a><a href="#quiz">Quiz</a></nav>
+
+<main>
+<div id="guia">
+  <div class="band hero"><div>
+    <div><h1>Guía de estudio: Introducción a la Psicología</h1>
+    <p>Los 36 autores del examen final, resumidos del libro. Entra por un capítulo, lee la idea central y la clave de cada autor, y después ponte a prueba en el quiz de 100 preguntas.</p></div>
+    <svg viewBox="0 0 420 440" role="group" aria-label="Cabeza dividida en los siete capítulos"><defs><clipPath id="cab"><path d="M96 440V352C48 312 28 254 32 194 40 82 124 12 220 12c98 0 148 64 152 144l36 70c6 12-2 18-14 20l-16 4 6 30-14 12 6 18c4 42-28 52-92 44v86z"/></clipPath></defs><g id="cabeza" clip-path="url(#cab)"></g></svg>
+  </div></div>
+  <div id="caps"></div>
+</div>
+
+<div id="repaso" class="band" hidden><h2>Repaso rápido: lo que se suele confundir</h2><div class="rep" id="tablas"></div></div>
+
+<div id="quiz" class="band" hidden><div id="juego" aria-live="polite"></div></div>
+</main>
+
+<div class="band pie"><p>Fuente: Collin y otros, «El libro de la psicología». Las páginas citadas son las impresas en el libro. «n. en» es como aparece en esa edición; varios de esos autores ya fallecieron.</p></div>
+
+<script src="datos.js"></script>
+<script src="quiz.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), ids=Object.keys(AUT);
+console.assert(Q.length===100&&ids.length===36&&Q.every(q=>AUT[q[0]]&&new Set([q[2],...q[3]]).size===4),'datos del quiz inválidos');
+
+/* Guía y repaso */
+const corto=["Raíces filosóficas","Conductismo","Psicoterapia","Cognitiva","Social","Desarrollo","Diferencial"];
+$('#cabeza').innerHTML=corto.map((t,c)=>`<a href="#c${c}"><rect y="${c?32+c*58:0}" width="420" height="${c?60:90}" style="fill:${c===2?'#fff3c4':`var(--c${c})`}" stroke="#17140f" stroke-width="3"/><text x="${[214,205,200,200,205,205,187][c]}" y="${c?c*58+69:66}">${t}</text></a>`).join('');
+$('#caps').innerHTML=CAPS.map(([t,d],c)=>{
+  const as=ids.filter(i=>AUT[i].c===c);
+  return `<div class="band cap" id="c${c}" style="background:var(--c${c})"><h2>${t}</h2><p>${d}</p><div class="chips">${as.map(i=>`<a href="#${i}">${AUT[i].n}</a>`).join('')}</div></div>
+  <div class="band" style="padding-block:0">${as.map(i=>{const a=AUT[i];return `<article id="${i}"><header><h3>${a.f}</h3><p class="meta"><b>${a.n}</b> (${a.a}). ${a.o}. Libro, p. ${a.p}</p></header>
+  <div><p class="idea">${a.i}</p><p class="clave" style="background:var(--c${c})">Para el examen: ${a.x}</p>${a.w?`<p class="ojo">${a.w}</p>`:''}
+  <section><h4>Estudio o ejemplo</h4><p>${a.e}</p></section><section><h4>Vida e influencia</h4><p>${a.d}</p></section><section><h4>Obras</h4><p>${a.b}</p></section></div>
+  <dl>${a.k.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl></article>`}).join('')}</div>`}).join('');
+$('#tablas').innerHTML=REP.map(([t,h,f])=>`<section><h3>${t}</h3><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${f.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`).join('');
+
+/* Quiz. s = {o:[[pregunta, orden de opciones]], r:[opción elegida]} */
+const K='guia-psico', baraja=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let s=null, falladas=[];
+try{const g=JSON.parse(localStorage.getItem(K));if(g){falladas=g.falladas.filter(i=>Q[i]);s=g.s}}catch{}
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify({s,falladas}))}catch{}};
+const ops=q=>[Q[q][2],...Q[q][3]], cap=q=>AUT[Q[q][0]].c, bien=k=>s.r[k]===0;
+const inicia=l=>{s={o:baraja(l).map(q=>[q,baraja([0,1,2,3])]),r:[]};guarda();pinta()};
+
+function menu(){
+  $('#juego').innerHTML=`<h2>Quiz de 100 preguntas</h2><p style="margin-top:12px">Al responder ves si acertaste y por qué. El avance se guarda en este navegador.</p>
+  <div class="row"><label for="que">Qué quieres practicar<select id="que"><option value="-1">Todo el examen (100)</option>${CAPS.map(([t],c)=>`<option value="${c}">${t} (${Q.filter((_,q)=>cap(q)===c).length})</option>`).join('')}</select></label><button class="pri" id="ya">Empezar</button></div>
+  ${falladas.length?`<div class="row"><button id="mal">Repasar mis falladas (${falladas.length})</button></div>`:''}`;
+  $('#ya').onclick=()=>{const c=+$('#que').value;inicia([...Q.keys()].filter(q=>c<0||cap(q)===c))};
+  if(falladas.length)$('#mal').onclick=()=>inicia([...falladas]);
+}
+function pregunta(k,resp){
+  const [q,ord]=s.o[k], o=ops(q), a=AUT[Q[q][0]], ac=s.r.filter(x=>x===0).length;
+  $('#juego').innerHTML=`<p><b>Pregunta ${k+1} de ${s.o.length}</b>. Aciertos: ${ac}</p><div class="bar"><i style="width:${s.r.length/s.o.length*100}%;background:var(--c${a.c})"></i></div>
+  <h3>${Q[q][1]}</h3><div class="ops">${ord.map(i=>`<button data-i="${i}" ${resp?'disabled':''} class="${resp?(i===0?'si':i===s.r[k]?'mal':''):''}">${o[i]}${resp&&i===0?' (correcta)':resp&&i===s.r[k]?' (tu respuesta)':''}</button>`).join('')}</div>
+  ${resp?`<div class="exp"><b>${bien(k)?'Correcto.':'Incorrecto.'}</b> ${Q[q][4]} <span class="pie">${a.n}, p. ${a.p}.</span></div>`:''}
+  <div class="row">${resp?`<button class="pri" id="sig">${k+1<s.o.length?'Siguiente':'Ver resultado'}</button>`:''}<button id="fin">Salir</button></div>`;
+  $('#juego').querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;s.r.push(i);falladas=falladas.filter(x=>x!==q);if(i)falladas.push(q);guarda();pregunta(k,1);$('#sig').focus()});
+  if(resp)$('#sig').onclick=()=>{pinta();scrollTo(0,0)};
+  $('#fin').onclick=()=>{s=null;guarda();menu()};
+}
+function resultado(){
+  const n=s.o.length, ac=s.r.filter(x=>x===0).length, mal=s.o.map((x,k)=>k).filter(k=>!bien(k));
+  $('#juego').innerHTML=`<h2>Tu resultado</h2><p class="nota">${ac}/${n}</p><div class="res">${CAPS.map(([t],c)=>{const ks=s.o.map((x,k)=>k).filter(k=>cap(s.o[k][0])===c);if(!ks.length)return'';const b=ks.filter(bien).length;return `<div><b>${t}</b><span><i style="width:${b/ks.length*100}%;background:var(--c${c})"></i></span>${b}/${ks.length}</div>`}).join('')}</div>
+  <div class="row"><button class="pri" id="otra">Otro quiz</button></div>
+  ${mal.length?`<h3 style="margin-top:36px">Lo que fallaste</h3>${mal.map(k=>{const q=s.o[k][0];return `<div class="fallo"><b>${Q[q][1]}</b><p>${Q[q][2]}. ${Q[q][4]} <a href="#${Q[q][0]}">Repasar ${AUT[Q[q][0]].n}</a></p></div>`}).join('')}`:'<p>Sin errores.</p>'}`;
+  $('#otra').onclick=()=>{s=null;guarda();menu();scrollTo(0,0)};
+}
+const pinta=()=>!s?menu():s.r.length<s.o.length?pregunta(s.r.length):resultado();
+pinta();
+
+/* Vistas por #hash */
+function ruta(){
+  const h=location.hash.slice(1), v=h==='quiz'||h==='repaso'?h:'guia';
+  for(const x of ['guia','repaso','quiz'])$('#'+x).hidden=x!==v;
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const e=v==='guia'&&h&&h!=='guia'&&document.getElementById(h);
+  e?e.scrollIntoView():scrollTo(0,0);
+}
+addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>
